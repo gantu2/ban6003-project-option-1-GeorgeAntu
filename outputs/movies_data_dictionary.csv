@@ -1,0 +1,13 @@
+column_name,data_type,description,source,transformation_or_derivation,notes_or_concerns
+movieId,int64,Unique MovieLens ID for each movie,movies_metadata.csv,None,Primary key; one row per movieId; 0 duplicates
+tmdbId,int64,Unique TMDB ID for each movie,movies_metadata.csv,None,Used to join credits and keywords; 0 duplicates
+title,str,Movie title,movies_metadata.csv,Extra spaces removed,"Some titles repeat (for example Hamlet), so use movieId to identify a movie"
+primary_genre,str,First listed genre for the movie,movies_metadata.csv,Missing values filled with Unknown; extra spaces removed,Model input ignores a movie's other genres
+original_language,str,"Language code of the original film (for example en, fr)",movies_metadata.csv,Extra spaces removed and made lowercase,"Used to create is_english; 1,253 of the 1,300 modeling movies are English (en)"
+is_english,int64,"1 if the original language is English, 0 if not",Derived from original_language,original_language equals en,"Only 47 of 1,300 modeling movies are non-English; model input"
+release_year,int64,Year the movie was released,movies_metadata.csv,None,Ranges from 1902 to 2016
+release_decade,int64,Decade the movie was released (for example 1990),Derived from release_year,(release_year // 10) * 10,Early decades have very few movies with 20+ ratings
+decade_group,str,Release decade label used in the model,Derived from release_decade,Decade as text (for example 1990s); decades before 1960 combined into 1950s and earlier,1950s and earlier has 70 modeling movies; the 2010s modeling movies were released 2010 to 2015; model input
+user_rating_mean,float64,Average MovieLens user rating for the movie (0.5 to 5 stars),ratings.csv,Mean of rating grouped by movieId before joining,Target variable; only modeled for movies with 20+ ratings; missing for 57 unrated movies
+user_rating_count,float64,Number of MovieLens ratings for the movie,ratings.csv,Count of ratings grouped by movieId before joining,Used only to filter rows; NOT a model input because it is only known after release (leakage)
+rating_target_eligible,bool,True if the movie has 20 or more ratings,Derived from user_rating_count,user_rating_count >= 20,"1,300 of 9,082 movies are eligible; only these rows are modeled"
