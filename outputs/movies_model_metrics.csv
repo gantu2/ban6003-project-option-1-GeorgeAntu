@@ -1,0 +1,3 @@
+model,test_MAE_stars,test_RMSE_stars,test_R_squared
+Baseline (predict the average),0.373,0.458,-0.009
+Linear regression,0.311,0.391,0.262

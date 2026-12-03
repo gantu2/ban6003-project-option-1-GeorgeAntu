@@ -1,0 +1,26 @@
+feature,coefficient_stars,training_movies
+is_english,-0.475,1000
+primary_genre_Horror,-0.361,37
+primary_genre_Fantasy,-0.34,39
+primary_genre_Science Fiction,-0.327,32
+primary_genre_Action,-0.292,148
+primary_genre_Thriller,-0.277,25
+primary_genre_Adventure,-0.267,115
+primary_genre_Family,-0.252,7
+primary_genre_Comedy,-0.238,243
+primary_genre_Animation,-0.181,32
+primary_genre_History,-0.153,6
+primary_genre_Romance,-0.138,19
+primary_genre_Music,-0.103,7
+primary_genre_Unknown,-0.091,1
+primary_genre_Crime,-0.017,69
+primary_genre_Western,0.023,4
+decade_group_2000s,0.044,265
+primary_genre_Mystery,0.055,13
+primary_genre_War,0.124,3
+decade_group_1980s,0.228,159
+primary_genre_Documentary,0.328,5
+decade_group_2010s,0.366,44
+decade_group_1960s,0.371,34
+decade_group_1970s,0.404,55
+decade_group_1950s and earlier,0.514,52
